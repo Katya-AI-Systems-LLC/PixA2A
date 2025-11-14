@@ -21,6 +21,8 @@ use League\Fractal\Serializer\ArraySerializer;
 
 class SharePipeline implements ShouldQueue
 {
+    public $tries = 3;
+
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
     protected $status;

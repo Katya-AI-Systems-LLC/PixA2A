@@ -895,7 +895,7 @@ class Inbox
                 break;
 
             case 'Announce':
-                if (is_array($obj) && isset($obj['object'])) {
+                if (isset($obj['object'])) {
                     $obj = $obj['object'];
                 }
                 if (! is_string($obj)) {
@@ -1360,7 +1360,7 @@ class Inbox
                     $obc = $objects->count();
                 }
             }
-            $count = Status::whereProfileId($accountId)->find($objects)->count();
+            $count = Status::whereProfileId($accountId)->whereIn('id', $objects)->count();
             if ($obc !== $count) {
                 return;
             }

@@ -26,7 +26,7 @@ class AccountTransformer extends Fractal\TransformerAbstract
             return User::whereIsAdmin(true)->pluck('profile_id')->toArray();
         });
 
-        $local = $profile->private_key != null;
+        //dead $local = $profile->private_key != null;
         $local = $profile->user_id && $profile->private_key != null;
         $hideFollowing = false;
         $hideFollowers = false;
@@ -66,8 +66,8 @@ class AccountTransformer extends Fractal\TransformerAbstract
             'url' => $profile->url(),
             'avatar' => $profile->avatarUrl(),
             'website' => $profile->website,
-            'local' => (bool) $local,
-            'is_admin' => (bool) $is_admin,
+            'local' => $local,
+            'is_admin' => $is_admin,
             'created_at' => $profile->created_at->toJSON(),
             'header_bg' => $profile->header_bg,
             'last_fetched_at' => optional($profile->last_fetched_at)->toJSON(),
